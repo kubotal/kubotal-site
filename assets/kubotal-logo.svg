@@ -1,0 +1,25 @@
+<svg width="960" height="240" viewBox="0 0 960 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="black" x1="42" x2="132" y1="56" y2="166" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#20262A"/>
+      <stop offset="1" stop-color="#05080B"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="96" x2="190" y1="82" y2="164" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38B7FF"/>
+      <stop offset="0.48" stop-color="#1685FF"/>
+      <stop offset="1" stop-color="#004EDB"/>
+    </linearGradient>
+    <linearGradient id="blueSoft" x1="72" x2="166" y1="144" y2="198" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7FD5FF"/>
+      <stop offset="1" stop-color="#0B63F6"/>
+    </linearGradient>
+  </defs>
+  <path d="M42 62 96 30l54 32v18L96 112 42 80V62Z" fill="#071317" opacity=".08"/>
+  <path d="M42 62 96 30l54 32-54 32v86l-54-32V62Z" fill="url(#black)"/>
+  <path d="M96 94 150 62v32l-54 32V94Z" fill="#fff" opacity=".1"/>
+  <path d="M64 132 96 114v66l-32-18v-30Z" fill="#071317" opacity=".16"/>
+  <path d="M96 98 150 66l40 22-94 56-40-22 40-24Z" fill="#38B7FF"/>
+  <path d="M56 130 150 76l40 22v40l-94 54-40-22v-40Z" fill="url(#blue)"/>
+  <path d="M96 148 150 116l40 22-54 32-40-22Z" fill="url(#blueSoft)"/>
+  <text x="250" y="153" fill="#071317" font-family="Avenir Next, Manrope, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="-4">kubotal</text>
+</svg>

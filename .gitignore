@@ -1,0 +1,19 @@
+node_modules/
+dist/
+out/
+.DS_Store
+.env
+.env.*
+.vercel/
+
+# Local agent/editor state
+.agents/
+.claude/
+.dataless-backup-*/
+skills-lock.json
+
+# Local duplicate files created during design iterations
+assets/kubotal-logo 2.svg
+public/favicon 2.svg
+public/kubotal-logo-mark 2.png
+src/remotion/BrandFilm 2.jsx
