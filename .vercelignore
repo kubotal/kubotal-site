@@ -1,0 +1,9 @@
+node_modules
+dist
+out
+.git
+.DS_Store
+.agents
+.claude
+.dataless-backup-*
+skills-lock.json
