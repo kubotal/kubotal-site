@@ -48,6 +48,10 @@ const iconConfigs: StackIcon[] = [
   { Icon: FaNodeJs, color: "#339933", label: "Node.js" },
 ];
 
+const basePath = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
+const assetPath = (path: string) => `${basePath}${path}`;
+const appPath = (path: string) => (path === "/" ? `${basePath || ""}/` : `${basePath}${path}`);
+
 function OrbitGraphic() {
   const orbitCount = 3;
   const iconsPerOrbit = Math.ceil(iconConfigs.length / orbitCount);
@@ -56,7 +60,7 @@ function OrbitGraphic() {
     <div className="stack-orbit-crop" aria-hidden="true">
       <div className="stack-orbit-stage">
         <div className="stack-orbit-center">
-          <img src="/kubotal-logo-mark.png" alt="" />
+          <img src={assetPath("/kubotal-logo-mark.png")} alt="" />
         </div>
 
         {Array.from({ length: orbitCount }, (_, orbitIndex) => {
@@ -125,10 +129,10 @@ export default function FeatureSection({
           </span>
           <div className="stack-feature-actions">
             <Button asChild>
-              <a href="/contact">Get started</a>
+              <a href={appPath("/contact/")}>Get started</a>
             </Button>
             <Button asChild variant="outline">
-              <a href="/expertise">Learn more</a>
+              <a href={appPath("/expertise/")}>Learn more</a>
             </Button>
           </div>
         </div>

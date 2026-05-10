@@ -7,6 +7,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const dist = path.join(root, "dist");
 const indexPath = path.join(dist, "index.html");
+const basePath = (process.env.VITE_BASE_PATH || "/").replace(/\/$/, "");
+const assetPath = (asset) => `${basePath}${asset}`;
 
 const escapeHtml = (value) =>
   String(value)
@@ -26,7 +28,7 @@ const buildHead = (page) => {
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="Kubotal" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="${assetPath("/favicon.svg")}" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="${SITE_NAME}" />
     <meta property="og:locale" content="fr_FR" />
@@ -42,7 +44,7 @@ const buildHead = (page) => {
 };
 
 const replaceHead = (html, page) => {
-  const headAssets = html.match(/<script[^>]+src="\/assets\/[^"]+\.js"[^>]*><\/script>|<link[^>]+href="\/assets\/[^"]+\.css"[^>]*>/g) ?? [];
+  const headAssets = html.match(/<script[^>]+src="[^"]*\/assets\/[^"]+\.js"[^>]*><\/script>|<link[^>]+href="[^"]*\/assets\/[^"]+\.css"[^>]*>/g) ?? [];
   return html.replace(/<head>[\s\S]*?<\/head>/, `<head>\n${buildHead(page)}\n    ${headAssets.join("\n    ")}\n  </head>`);
 };
 

@@ -19,6 +19,23 @@ import FeatureSection from "@/components/ui/stack-feature-section";
 import { normalizePathname, pageUrl, pages, schemaForPage } from "./seo.js";
 import "./styles.css";
 
+const APP_BASE = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
+
+function assetPath(path) {
+  return `${APP_BASE}${path}`;
+}
+
+function appPath(path) {
+  return path === "/" ? `${APP_BASE || ""}/` : `${APP_BASE}${path}`;
+}
+
+function stripAppBase(pathname) {
+  if (!APP_BASE) return pathname;
+  if (pathname === APP_BASE) return "/";
+  if (pathname.startsWith(`${APP_BASE}/`)) return pathname.slice(APP_BASE.length) || "/";
+  return pathname;
+}
+
 const services = [
   {
     icon: Database,
@@ -72,14 +89,14 @@ const routeCards = [
 function Logo() {
   return (
     <span className="logo" aria-label="Kubotal">
-      <img className="logo-image" src="/kubotal-logo-mark.png" alt="" />
+      <img className="logo-image" src={assetPath("/kubotal-logo-mark.png")} alt="" />
       <strong>Kubotal</strong>
     </span>
   );
 }
 
 function getRoute() {
-  return normalizePathname(window.location.pathname);
+  return normalizePathname(stripAppBase(window.location.pathname));
 }
 
 function useRoute() {
@@ -101,8 +118,11 @@ function useRoute() {
 function handleInternalNavigation(event) {
   const href = event.currentTarget.getAttribute("href");
   if (!href || !href.startsWith("/") || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const url = new URL(href, window.location.origin);
+  const nextPath = normalizePathname(stripAppBase(url.pathname));
+  if (!pages[nextPath]) return;
   event.preventDefault();
-  window.history.pushState({}, "", href);
+  window.history.pushState({}, "", appPath(nextPath));
   window.dispatchEvent(new Event("kubotal:navigation"));
 }
 
@@ -256,7 +276,7 @@ function PageBackgroundMark({ currentPage }) {
       animate={{ opacity: 1, scale: 1, rotate: -8 }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
     >
-      <img src="/kubotal-logo-mark.png" alt="" />
+      <img src={assetPath("/kubotal-logo-mark.png")} alt="" />
     </motion.div>
   );
 }
@@ -264,16 +284,16 @@ function PageBackgroundMark({ currentPage }) {
 function TopNav({ currentPage }) {
   return (
     <header className="site-header">
-      <a className="brand-link" href="/" onClick={handleInternalNavigation}>
+      <a className="brand-link" href={appPath("/")} onClick={handleInternalNavigation}>
         <Logo />
       </a>
       <nav className="main-nav" aria-label="Navigation principale">
-        <a className={currentPage === "expertise" ? "active" : undefined} href="/expertise/" onClick={handleInternalNavigation}>Expertise</a>
-        <a className={currentPage === "open-source" ? "active" : undefined} href="/open-source/" onClick={handleInternalNavigation}>Open source</a>
-        <a className={currentPage === "accompagnement" ? "active" : undefined} href="/accompagnement/" onClick={handleInternalNavigation}>Accompagnement</a>
-        <a className={currentPage === "contact" ? "active" : undefined} href="/contact/" onClick={handleInternalNavigation}>Contact</a>
+        <a className={currentPage === "expertise" ? "active" : undefined} href={appPath("/expertise/")} onClick={handleInternalNavigation}>Expertise</a>
+        <a className={currentPage === "open-source" ? "active" : undefined} href={appPath("/open-source/")} onClick={handleInternalNavigation}>Open source</a>
+        <a className={currentPage === "accompagnement" ? "active" : undefined} href={appPath("/accompagnement/")} onClick={handleInternalNavigation}>Accompagnement</a>
+        <a className={currentPage === "contact" ? "active" : undefined} href={appPath("/contact/")} onClick={handleInternalNavigation}>Contact</a>
       </nav>
-      <a className="header-pill filled" href="/contact/" onClick={handleInternalNavigation}>
+      <a className="header-pill filled" href={appPath("/contact/")} onClick={handleInternalNavigation}>
         Parler projet
       </a>
     </header>
@@ -281,8 +301,9 @@ function TopNav({ currentPage }) {
 }
 
 function ButtonLink({ href, children, variant = "primary" }) {
+  const resolvedHref = href.startsWith("/") ? appPath(href) : href;
   return (
-    <a className={`button ${variant}`} href={href} onClick={href.startsWith("/") ? handleInternalNavigation : undefined}>
+    <a className={`button ${variant}`} href={resolvedHref} onClick={href.startsWith("/") ? handleInternalNavigation : undefined}>
       {children}
     </a>
   );
@@ -310,7 +331,7 @@ function HomePage() {
         {routeCards.map(({ icon: Icon, ...item }, index) => (
           <motion.a
             className="route-card"
-            href={item.href}
+            href={appPath(item.href)}
             key={item.href}
             onClick={handleInternalNavigation}
             initial={{ opacity: 0, y: 18 }}
